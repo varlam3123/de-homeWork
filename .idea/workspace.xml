@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="ALL" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="0775644d-17fd-4bba-ba62-1221b5244a61" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/src/corporate_account.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/corporate_account.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/corporate_info.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/corporate_info.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/corporate_payments.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/corporate_payments.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/utils/functions.py" beforeDir="false" afterPath="$PROJECT_DIR$/src/utils/functions.py" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="DatabaseLocalColorSettings">
+    <colors>
+      <entry key="bd91f824-65d9-4607-9baa-fe90b94707b5" value="" />
+      <entry key="be06e468-5558-4afb-8ce6-01033310a1b7" value="" />
+    </colors>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/../MyProject/.venv/Lib/site-packages/pyspark/sql/dataframe.py" root0="SKIP_INSPECTION" />
+  </component>
+  <component name="McpProjectServerCommands">
+    <commands />
+    <urls />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.23846337214372" />
+      <entry key="MS500" value="2.528229979196392" />
+      <entry key="S2" value="4.802362890954823" />
+      <entry key="S5" value="8.357447441266059" />
+      <entry key="S10" value="12.755022438832269" />
+      <entry key="S30" value="21.047927639743104" />
+      <entry key="S60" value="28.093796420783303" />
+      <entry key="M2" value="38.358993542904656" />
+      <entry key="M5" value="54.29368433472145" />
+      <entry key="M10" value="67.59864669212098" />
+      <entry key="M15" value="75.71042374521728" />
+      <entry key="M30" value="91.6010708707017" />
+      <entry key="H1" value="125.31726876425282" />
+      <entry key="H2" value="203.5181228215883" />
+      <entry key="H4" value="347.06841713741227" />
+      <entry key="D1" value="1397.1549095627279" />
+      <entry key="W1" value="3133.506180724314" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="6.051861282410682E-206" />
+      <entry key="MS500" value="1.0560865568838177E-41" />
+      <entry key="S2" value="8.993288430793832E-11" />
+      <entry key="S5" value="1.4441836553095484E-4" />
+      <entry key="S10" value="0.016978312543943396" />
+      <entry key="S30" value="0.40790158967040413" />
+      <entry key="S60" value="0.9031932398644757" />
+      <entry key="M2" value="1.3440094807280334" />
+      <entry key="M5" value="1.7059979872785593" />
+      <entry key="M10" value="1.8490629419240743" />
+      <entry key="M15" value="1.9201664432235008" />
+      <entry key="M30" value="2.298580936876352" />
+      <entry key="H1" value="3.821174426180865" />
+      <entry key="H2" value="7.639906997654249" />
+      <entry key="H4" value="16.061548256057854" />
+      <entry key="D1" value="81.17569620894147" />
+      <entry key="W1" value="184.73430834776806" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.2050231191475755" />
+      <entry key="MS500" value="2.515368176401986" />
+      <entry key="S2" value="4.795743224021682" />
+      <entry key="S5" value="8.349980171462553" />
+      <entry key="S10" value="12.763700813610152" />
+      <entry key="S30" value="21.443581085543695" />
+      <entry key="S60" value="28.985351993709706" />
+      <entry key="M2" value="39.69456378691038" />
+      <entry key="M5" value="55.99530247092694" />
+      <entry key="M10" value="69.4452169107231" />
+      <entry key="M15" value="77.62873593867135" />
+      <entry key="M30" value="93.89796824428325" />
+      <entry key="H1" value="129.13553623235444" />
+      <entry key="H2" value="211.15330485958498" />
+      <entry key="H4" value="363.12416484276827" />
+      <entry key="D1" value="1478.3252360792496" />
+      <entry key="W1" value="3318.238477941557" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 8
+}</component>
+  <component name="ProjectId" id="3LriKkLwiIw2oVcC6aFQ7dYMYjg" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;Python.Account.executor&quot;: &quot;Run&quot;,
+    &quot;Python._corporate_payments_.executor&quot;: &quot;Run&quot;,
+    &quot;Python.corporate_account.executor&quot;: &quot;Run&quot;,
+    &quot;Python.corporate_info.executor&quot;: &quot;Run&quot;,
+    &quot;Python.corporate_payments.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;dev&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/de-homeWork&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.jshint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.jshint&quot;: &quot;&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;python.packages.toolwindow.project.migrated.to.right.top.v2&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;
+  },
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;postgresql&quot;
+    ]
+  }
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\de-homeWork\src" />
+    </key>
+  </component>
+  <component name="RunManager">
+    <configuration name="main" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
+      <module name="de-homework" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="~\AppData\Local\Programs\Python\Python311\python.exe" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <EXTENSION ID="PythonCoverageRunConfigurationExtension" runner="coverage.py" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/main.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-73a66231627c-5bd6d13a2a75-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-262.10968.92" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="0775644d-17fd-4bba-ba62-1221b5244a61" name="Changes" comment="" />
+      <created>1794218527477</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1794218527477</updated>
+      <workItem from="1794218529499" duration="18929000" />
+      <workItem from="1794250780474" duration="5101000" />
+      <workItem from="1794306931315" duration="16807000" />
+      <workItem from="1794400729622" duration="18996000" />
+      <workItem from="1794431709115" duration="6002000" />
+      <workItem from="1794480560268" duration="4467000" />
+      <workItem from="1794492303222" duration="619000" />
+      <workItem from="1794510651019" duration="4303000" />
+      <workItem from="1794564843494" duration="2946000" />
+      <workItem from="1794745094943" duration="2496000" />
+      <workItem from="1794748533138" duration="1328000" />
+      <workItem from="1794750071486" duration="6513000" />
+      <workItem from="1794772812104" duration="10730000" />
+      <workItem from="1794823316876" duration="11989000" />
+      <workItem from="1794851691151" duration="12017000" />
+      <workItem from="1795378033224" duration="1676000" />
+      <workItem from="1795416203214" duration="3733000" />
+      <workItem from="1795420366808" duration="14940000" />
+      <workItem from="1795505843453" duration="12991000" />
+      <workItem from="1795528046622" duration="23414000" />
+      <workItem from="1795559401081" duration="538000" />
+      <workItem from="1795595768993" duration="17093000" />
+      <workItem from="1795634207297" duration="10516000" />
+      <workItem from="1795681609399" duration="38168000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/de_homework$corporate_payments.coverage" NAME="corporate_payments Coverage Results" MODIFIED="1794867385222" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
+    <SUITE FILE_PATH="coverage/de_homework$corporate_account.coverage" NAME="corporate_account Coverage Results" MODIFIED="1794867955115" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
+    <SUITE FILE_PATH="coverage/de_homework$corporate_info.coverage" NAME="corporate_info Coverage Results" MODIFIED="1795514316463" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src" />
+    <SUITE FILE_PATH="coverage/de_homework$Account.coverage" NAME="Account Coverage Results" MODIFIED="1794238148103" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$/src/sources" />
+    <SUITE FILE_PATH="coverage/de_homework$main.coverage" NAME="main Coverage Results" MODIFIED="1794753647733" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/de_homework$_corporate_payments_.coverage" NAME="_corporate_payments_ Coverage Results" MODIFIED="1794840541006" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+  </component>
+</project>
