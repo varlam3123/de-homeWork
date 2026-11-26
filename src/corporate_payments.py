@@ -1,9 +1,8 @@
 from pyspark.sql import SparkSession
 from pyspark.sql import Window
 from pyspark.sql import functions as F
-from pathlib import Path
-from sources.Account import credit_account, debit_account
-from utils.functions import get_table, get_money, save_table_postgresql
+from utils.functions import SCHEMA_BANK_HDFS, get_money, save_table_postgresql
+from sources.Account import is_legal_entity, is_individual_entrepreneur
 import os
 import sys
 
@@ -19,43 +18,49 @@ spark = SparkSession.builder.appName("corporate_payments") \
     .getOrCreate()
 
 
-path = Path(__file__).resolve().parent.parent
+def get_corporate_payments(date: str):
+    account = spark.read.parquet(f'{SCHEMA_BANK_HDFS}/Account').filter(F.col('DateOpen') <= date)
+    operation = spark.read.parquet(f'{SCHEMA_BANK_HDFS}/Operation').filter(F.col('DateOp') == date)
+    client = spark.read.parquet(f'{SCHEMA_BANK_HDFS}/Client').filter(F.col('RegisterDate') <= date)
+    rate = spark.read.parquet(f'{SCHEMA_BANK_HDFS}/Rate').filter(F.col('RateDate') <= date)
+    calculation_params_tech = spark.read.parquet(f'{SCHEMA_BANK_HDFS}/calculation_params_tech')
 
-account = spark.read.parquet(f'{path}/data/SchemaBank/Account')
-operation = spark.read.parquet(f'{path}/data/SchemaBank/Operation')
-client = spark.read.parquet(f'{path}/data/SchemaBank/Client')
-rate = spark.read.parquet(f'{path}/data/SchemaBank/Rate')
-calculation_params_tech = spark.read.parquet(f'{path}/data/SchemaBank/calculation_params_tech')
+    cars = [row.value for row in calculation_params_tech.filter(F.col('params') == 'cars').select('value').collect()]
+    products = [row.value for row in calculation_params_tech.filter(F.col('params') == 'products').select('value').collect()]
 
-cat1 = calculation_params_tech.filter(F.col('params') == 1).select('value').rdd.flatMap(lambda x: x).collect()
-cat2 = calculation_params_tech.filter(F.col('params') == 2).select('value').rdd.flatMap(lambda x: x).collect()
-windowSpec = Window.partitionBy(operation.columns).orderBy(F.col('RateDate').desc())
+    windowSpec = Window.partitionBy(operation.columns).orderBy(F.col('RateDate').desc())
+    cltWithDt = account.join(client, on='ClientID').select('AccountID', 'AccountNum', 'Type', 'ClientID') \
+        .join(operation.select(F.col('DateOp').alias('CutoffDt')).distinct(), how='cross')
+
+    temporary_table = operation.join(F.broadcast(rate),on=(operation.DateOp >= rate.RateDate) & (operation.Currency == rate.Currency)) \
+        .drop(rate.Currency) \
+        .withColumn('row_number', F.row_number().over(windowSpec)).filter(F.col('row_number') == 1) \
+        .withColumn('Amount', get_money(F.col('Amount'), F.col('Rate')))
+    credit_account = account.select(F.col('AccountID').alias('AccountCR'), F.col('AccountNum').alias('CreditAccountNum'), \
+        F.col('ClientID')).join(client.select('ClientID', F.col('Type').alias('TypeCR')), on='ClientID') \
+        .withColumnRenamed('ClientID', 'ClientCR')
+    debit_account = account.select(F.col('AccountID').alias('AccountDB'), F.col('AccountNum').alias('DebitAccountNum'))
+    corporate_payments = cltWithDt.join(temporary_table, on=((cltWithDt.AccountID == temporary_table.AccountDB)
+                                                            & (cltWithDt.CutoffDt == temporary_table.DateOp)), how='left') \
+        .union(cltWithDt.join(temporary_table, on=((cltWithDt.AccountID == temporary_table.AccountCR)
+                                                   & (cltWithDt.CutoffDt == temporary_table.DateOp)), how='left')) \
+        .join(credit_account, on='AccountCR', how='left') \
+        .join(debit_account, on='AccountDB', how='left') \
+        .groupBy('AccountID', 'ClientID', 'CutoffDt').agg(
+        F.sum(F.when(F.col('AccountID') == F.col('AccountDB'), F.col('Amount')).otherwise(0)).alias('PaymentAmt'),
+        F.sum(F.when(F.col('AccountID') == F.col('AccountCR'), F.col('Amount')).otherwise(0)).alias('EnrollementAmt'),
+        F.sum(F.when((F.col('AccountID') == F.col('AccountDB')) & (is_legal_entity(F.col('CreditAccountNum'))), \
+                     F.col('Amount')).otherwise(0)).alias('TaxAmt'),
+        F.sum(F.when((F.col('AccountID') == F.col('AccountCR')) & (is_individual_entrepreneur(F.col('DebitAccountNum'))), \
+                     F.col('Amount')).otherwise(0)).alias('ClearAmt'),
+        F.sum(F.when((F.col('AccountID') == F.col('AccountDB')) & ~F.exists(F.lit(cars), lambda mask: F.col('Comment').contains(mask)), \
+                     F.col('Amount')).otherwise(0)).alias('CarsAmt'),
+        F.sum(F.when((F.col('AccountID') == F.col('AccountCR')) & F.exists(F.lit(products), lambda mask: F.col('Comment').contains(mask)), \
+                     F.col('Amount')).otherwise(0)).alias('FoodAmt'),
+        F.sum(F.when((F.col('AccountID') == F.col('AccountDB')) & (F.col('TypeCR') == 'Ф'), \
+                     F.col('Amount')).otherwise(0)).alias('FLAmt'),
+    )
+    return corporate_payments
 
 
 
-corporate_payments = account.join(operation, on=(account.AccountID == operation.AccountDB) | (account.AccountID == operation.AccountCR)) \
-    .join(rate, on=(operation.Currency == rate.Currency) & (operation.DateOp >= rate.RateDate)).drop(rate.Currency) \
-    .withColumn('ranks', F.dense_rank().over(windowSpec)).filter(F.col('ranks') == 1) \
-    .join(client.filter(F.col('Type') == 'Ф').select('ClientId').distinct(), on='ClientId', how='left') \
-    .withColumn('PaymentAmt', F.when(account.AccountID == operation.AccountDB, get_money('Amount', 'Rate')).otherwise(0)) \
-    .withColumn('EnrollementAmt', F.when(account.AccountID == operation.AccountCR, get_money('Amount', 'Rate')).otherwise(0)) \
-    .withColumn('TaxAmt', F.when((account.AccountID == operation.AccountDB) & (debit_account(account.AccountNum)),
-                                 get_money('Amount', 'Rate')).otherwise(0)) \
-    .withColumn('ClearAmt', F.when((account.AccountID == operation.AccountDB) & (credit_account(account.AccountNum)),
-                                   get_money('Amount', 'Rate')).otherwise(0)) \
-    .withColumn('CutoffDt', F.when(client.ClientId.isNotNull(), get_money('Amount', 'Rate')).otherwise(0)) \
-    .withColumn('CarsAmt', F.when(~F.col('comment').isin(cat1), get_money('Amount', 'Rate')).otherwise(0)) \
-    .withColumn('FoodAmt', F.when(F.col('comment').isin(cat2), get_money('Amount', 'Rate')).otherwise(0)) \
-    .groupBy(account.AccountID, account.ClientId, F.col('DateOp').alias('CutoffDt')).agg(
-    F.sum('PaymentAmt').alias('PaymentAmt'),
-    F.sum('EnrollementAmt').alias('EnrollementAmt'),
-    F.sum('TaxAmt').alias('TaxAmt'),
-    F.sum('ClearAmt').alias('ClearAmt'),
-    F.sum('CarsAmt').alias('CarsAmt'),
-    F.sum('FoodAmt').alias('FoodAmt'))
-
-
-# save_table_postgresql(corporate_payments, 'corporate_payments')
-
-
-corporate_payments.show(5)

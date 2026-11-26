@@ -1,0 +1,97 @@
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: de-school
+      POSTGRES_DB: postgres
+    ports: ["127.0.0.1:5433:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [data-net]
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    environment:
+      CLUSTER_NAME: local
+      CORE_CONF_fs_defaultFS: hdfs://namenode:9000
+    ports: ["9871:9870", "9001:9000"]
+    volumes: [hdfs_namenode:/hadoop/dfs/name]
+    networks: [data-net]
+  datanode:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    environment:
+      CORE_CONF_fs_defaultFS: hdfs://namenode:9000
+      SERVICE_PRECONDITION: namenode:9870
+    volumes: [hdfs_datanode:/hadoop/dfs/data]
+    depends_on: [namenode]
+    networks: [data-net]
+  spark-master:
+    image: apache/spark:3.5.3
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.master.Master", "--host", "spark-master"]
+    ports: ["8081:8080", "7077:7077"]
+    volumes: [./src:/opt/airflow/project/src:ro, ./data:/opt/airflow/project/data:ro]
+    networks: [data-net]
+  spark-worker:
+    image: apache/spark:3.5.3
+    command: ["/opt/spark/bin/spark-class", "org.apache.spark.deploy.worker.Worker", "spark://spark-master:7077", "--cores", "1", "--memory", "1G"]
+    depends_on: [spark-master]
+    volumes: [./src:/opt/airflow/project/src:ro, ./data:/opt/airflow/project/data:ro]
+    networks: [data-net]
+  airflow-init:
+    build: ./airflow
+    command: ["bash", "-c", "airflow db migrate && (airflow users create --username admin --password admin --firstname Admin --lastname User --role Admin --email admin@example.com || true)"]
+    environment: &airflow-env
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://postgres:de-school@postgres:5432/airflow
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__FERNET_KEY: ""
+      AIRFLOW__WEBSERVER__SECRET_KEY:
+      AIRFLOW_CONN_SPARK_DEFAULT: '{"conn_type":"spark","host":"spark://spark-master","port":7077}'
+      AIRFLOW_CONN_WEBHDFS_DEFAULT: webhdfs://namenode:9870
+      SPARK_MASTER: spark://spark-master:7077
+      HDFS_URI: hdfs://namenode:9000
+      PGHOST: postgres
+      PGPORT: "5432"
+      PGDATABASE: postgres
+      PGUSER: postgres
+      PGPASSWORD: de-school
+    depends_on:
+      postgres: {condition: service_healthy}
+    networks: [data-net]
+  airflow-webserver:
+    build: ./airflow
+    command: webserver
+    ports: ["8080:8080"]
+    environment: *airflow-env
+    volumes: [./airflow/dags:/opt/airflow/dags, ./src:/opt/airflow/project/src:ro, ./data:/opt/airflow/project/data:ro, airflow_logs:/opt/airflow/logs]
+    depends_on:
+      airflow-init: {condition: service_completed_successfully}
+      spark-master: {condition: service_started}
+    networks: [data-net]
+  airflow-scheduler:
+    build: ./airflow
+    command: scheduler
+    environment: *airflow-env
+    volumes: [./airflow/dags:/opt/airflow/dags, ./src:/opt/airflow/project/src:ro, ./data:/opt/airflow/project/data:ro, airflow_logs:/opt/airflow/logs]
+    depends_on:
+      airflow-init: {condition: service_completed_successfully}
+      spark-master: {condition: service_started}
+    networks: [data-net]
+networks:
+  data-net:
+    driver: bridge
+volumes:
+  pgdata:
+  hdfs_namenode:
+  hdfs_datanode:
+  airflow_logs:
+
+
+
+
